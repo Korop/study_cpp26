@@ -4,13 +4,13 @@ A study path from C++11 to C++26, with C# comparisons and practice in numerical 
 
 ## Overall progress
 
-**46% of topics started** — 28 of 61 topics are Read or InProgress (22 Read, 6 InProgress). **0% Done** — no topic has yet passed the independent explanation, application and later review required for Done. This percentage measures study coverage, not mastery.
+Coverage rose from 28 topics in the October 7 log to **35 of 61 topic groups started (57%)** on 2026-12-01. The tracker has **27 Read, 8 InProgress, 26 Pending and 0 Done**. Completion requires an independent explanation and application, followed by a successful check at least seven days later. [Full progress table](cpp_tracker_full.md#progress)
 
 ## Current focus
 
-Continue the core lessons at **“20. Why `string_view` is useful”**, then read sections **21–28**.
+The October 11 lesson reached **C++20 coroutines** after type traits, concepts, ranges, `span`, threads and atomics. The current examples use `co_await` to interleave two workers and pass a result or exception from a child task to its parent. [Shared study chat](https://chatgpt.com/share/6b0ec623-65b0-83eb-9ac9-007ba3302ec3) · [Coroutine study notes](cpp/coroutines_study.md)
 
-The next small step is to explain when a `string_view` remains valid and try a short example. Then review ownership, copy/move and type deduction before moving on to concepts and ranges.
+Next, **write a small `Generator<T>`** with `yield_value` and an iterator that resumes the coroutine. Predict when the frame is destroyed if the loop stops after the first value. Compare with the existing C++23 `std::generator` example. Modules and the three-way comparison operator (`<=>`) follow the coroutine block. [Generator example](../tasks/gcc/generator_task.cpp) · [Exercise E17](cpp_tracker_full.md#e17)
 
 [Topics](#topics) · [Practice](#practice) · [Review routine](#review-routine) · [Study log](#study-log) · [References](#references)
 
@@ -26,6 +26,8 @@ The next small step is to explain when a `string_view` remains valid and try a s
 **Rereads** counts return visits to the explanation. **Practice** counts sessions spent recalling or applying the topic; record how they went in the log. Count a session once per topic and activity, not once per question or program run. A practice count alone does not mean the topic is learned.
 
 Counts are **tracked since 2026-09-22**. Earlier repetition counts are **Unknown**; the zeros below cover only new, logged sessions. Existing reading is preserved, while example files alone do not establish completion.
+
+The Practice column includes ungraded work recorded from staged samples. The full tracker counts independent recall and coding attempts separately. [Repetition counters](cpp_tracker_full.md#repetitions)
 
 <a id="topics"></a>
 ## Topics
@@ -56,20 +58,20 @@ Read statuses cover the material already encountered, including the existing not
 |---|---|---|---|---|
 | <a id="c14"></a>`optional` (C++17); monadic operations still to read (C++23) | Read | 2/5 | 0 | 0 |
 | <a id="c15"></a>[Variant and visit](cpp/std_variant_visit_interview.md) (C++17; member `visit` in C++26) | Read | 3/5 | 0 | 0 |
-| <a id="c16"></a>**Strings and `string_view` — current topic** (`string_view`: C++17) | InProgress | 3/5 | 0 | 0 |
+| <a id="c16"></a>Strings and `string_view` (C++17), source lifetime and slices | Read | 3/5 | 0 | 0 |
 | <a id="c17"></a>Sequential containers and invalidation: vector, array, list, [deque](cpp/deque_interview.md) | Read | 3/5 | 0 | 0 |
 | <a id="c18"></a>Maps, sets, hashing and container adaptors (unordered containers: C++11) | Read | 3/5 | 0 | 0 |
-| <a id="c19"></a>Iterators, algorithms, numeric algorithms and complexity | Pending | 3/5 | 0 | 0 |
+| <a id="c19"></a>Iterators, algorithms and complexity (filtering and sorting covered, numeric algorithms still to study) | Read | 3/5 | 0 | 0 |
 | <a id="c20"></a>[Casts](cpp/casts_interview.md), object representation, alignment and undefined behaviour | Read | 4/5 | 0 | 0 |
-| <a id="c21"></a>Exceptions, error handling and `noexcept` (C++11) | Pending | 3/5 | 0 | 0 |
-| <a id="c22"></a>`span` and borrowed buffers (C++20) | Pending | 3/5 | 0 | 0 |
+| <a id="c21"></a>Exceptions and error handling. Unwinding and propagation covered, exception guarantees and `noexcept` (C++11) still to study. | Read | 3/5 | 0 | 0 |
+| <a id="c22"></a>`span` and borrowed buffers (C++20) | Read | 3/5 | 0 | 0 |
 | <a id="c23"></a>Concepts and `requires` (C++20) | InProgress | 4/5 | 0 | 1 |
 | <a id="c24"></a>Ranges, views and lazy evaluation (C++20/23) | InProgress | 4/5 | 0 | 1 |
-| <a id="c25"></a>Filesystem and text conversion (C++17), `format` (C++20), `print` (C++23) | Pending | 2/5 | 0 | 0 |
+| <a id="c25"></a>Text conversion with [`from_chars`](cpp/cpp26_expected.md) (C++17). Filesystem (C++17), `format` (C++20) and `print` (C++23) still need dedicated review. | Read | 2/5 | 0 | 0 |
 | <a id="c26"></a>[Coroutines and generators](cpp/yield_interview.md) (language: C++20; `generator`: C++23) | Read | 4/5 | 0 | 0 |
-| <a id="c27"></a>`co_await`, suspension, lifetime and cancellation (C++20) | Pending | 5/5 | 0 | 0 |
+| <a id="c27"></a>[**Current topic** — `co_await`, suspension and frame lifetime](cpp/coroutines_study.md) (C++20). Cancellation is still open. | InProgress | 5/5 | 0 | 1 |
 | <a id="c28"></a>Headers, linkage, build boundaries and modules (modules: C++20) | Pending | 3/5 | 0 | 0 |
-| <a id="c29"></a>`expected` and explicit error results (C++23) | Pending | 3/5 | 0 | 0 |
+| <a id="c29"></a>[`expected` and explicit error results](cpp/cpp26_expected.md) (C++23) | InProgress | 3/5 | 0 | 1 |
 | <a id="c30"></a>Other modern APIs: `any`, attributes, comparisons, chrono/bit, `scope_exit` and callable wrappers | Pending | 3/5 | 0 | 0 |
 | <a id="c31"></a>CMake, warnings, tests, debugging and sanitizers | Pending | 3/5 | 0 | 0 |
 
@@ -89,7 +91,7 @@ Read statuses cover the material already encountered, including the existing not
 | Topic | Status | Difficulty | Rereads | Practice |
 |---|---|---|---|---|
 | <a id="b01"></a>YD-RP2040: Pico SDK, cross-compilation, flashing and C interoperability | Pending | 3/5 | 0 | 0 |
-| <a id="b02"></a>GPIO, timers, registers and nonblocking state machines | Pending | 3/5 | 0 | 0 |
+| <a id="b02"></a>[`volatile` and device-register access](cpp/cpp26_volatile.md) in a host model. GPIO, timers and nonblocking state machines on the board are still open. | InProgress | 3/5 | 0 | 1 |
 | <a id="b03"></a>Interrupts, bounded buffers, DMA and PIO | Pending | 4/5 | 0 | 0 |
 | <a id="b04"></a>Multicore coordination, timing budgets and RTOS basics | Pending | 5/5 | 0 | 0 |
 
@@ -142,9 +144,9 @@ Use one small example when a topic needs clarification. Reuse the existing tasks
 
 ### Next two weeks
 
-**Week 1:** finish `string_view`; revisit RAII, copy/move, references and deduction. Use a small example to check whichever rule is hardest to recall.
+In **week 1**, trace which coroutine resumes after the child finishes. Then build the small generator and check an empty sequence and an early loop exit. Revisit ownership or borrowed views wherever the lifetime is hard to explain.
 
-**Week 2:** continue with `span`, concepts and ranges; compare `optional`, `variant` and `expected`. Revisit `string_view` after a week and try one existing algorithm task.
+In **week 2**, try the generator again from memory. Continue the core lessons with modules and `<=>`. For short reviews, predict how the parser handles trailing text and which member functions a `volatile` device permits.
 
 Move unfinished topics forward at a comfortable pace. This is a starting sequence, not a deadline.
 
@@ -185,6 +187,8 @@ After a session, update the counts and add a short log entry. Mark Done only aft
 
 Append a short entry after studying; add corrections as new entries so the history stays visible.
 
+The December 1 entries give the date the evidence was reviewed. The staged examples have no recorded study dates or independent results.
+
 | Date | Topic | What I did and how it went | Next review |
 |---|---|---|---|
 | 2026-10-07 | [Type deduction](#c06) | Read the [last-commit note](cpp/cpp26_decltype_value_categories_interview.md) on `decltype((x))` and value categories and the staged [expanded `auto` notes](cpp/auto_deduction.md). Counted one topic reread; independent recall has not been checked. | 2026-10-08: predict `auto` and `decltype` types without notes. |
@@ -193,6 +197,10 @@ Append a short entry after studying; add corrections as new entries so the histo
 | 2026-10-07 | [Ranges and views](#c24) | Staged [range examples](../tasks/range_task.cpp) covering lazy views and source lifetime. Recorded one practice session; results have not been checked. | 2026-10-08: explain when a returned view dangles. |
 | 2026-10-07 | [Threads, `jthread`, cancellation and `thread_local`](#n03) | Read the staged [`jthread`/stop-token](cpp/cpp26_stop_token_jthread_interview.md) and [`thread_local`](cpp/thread_local_interview.md) notes; staged thread, cancellation, condition-variable and per-thread-state examples. Recorded one practice session; results have not been checked. | 2026-10-08: explain stop requests, waiting and per-thread lifetime. |
 | 2026-10-07 | [Atomics and memory ordering](#n04) | Read the staged [atomics note](cpp/cpp26_atomics_memory_order_seq_cst_mutex.md) and staged a [`seq_cst`/relaxed example](../tasks/atomic_seq_task.cpp). Recorded one practice session; results have not been checked. | 2026-10-08: explain what `seq_cst` adds to atomic operations. |
+| 2026-12-01 | [Core lessons](#c26) | On September 28 the discussion covered filtering before sorting and borrowing storage with `span`. October follow-ups covered lock-guard destruction, atomic loads and memory ordering. The October 11 lesson reached coroutine frames, promises and suspension. [Shared chat](https://chatgpt.com/share/6b0ec623-65b0-83eb-9ac9-007ba3302ec3) | Write the custom generator and explain when its owner destroys the frame. |
+| 2026-12-01 | [Awaiting a task](#c27) | One practice entry covers the [two-worker scheduler](../tasks/coroutine_await_task.cpp), [nested task](../tasks/coroutine_nested_task.cpp), [interview example](../tasks/coroutines_interview.cpp) and [child-failure example](../tasks/coroutines_study.cpp). [Interview Q&A](cpp/coroutines_interview.md) | Trace the child’s final suspension, the parent’s resumption and who destroys each frame. |
+| 2026-12-01 | [Explicit error results](#c29) | One practice entry covers full-input integer parsing, a typed error, `expected<void, E>` and a chain of `and_then`, `transform`, `transform_error` and `or_else`. The parsing rules also cover part of [text conversion](#c25). [Parser example](../tasks/expected_task.cpp) | Predict the path for `"12x"` and `"0"`, then check each prediction. |
+| 2026-12-01 | [Volatile registers](#b02) | One practice entry covers a host-side register model, `const volatile` reads and cv-qualified member functions. The board exercise is still open. [Register example](../tasks/volatile_task.cpp) | Explain why a `volatile Device` can call a `const volatile` member and when a thread needs an atomic. |
 
 A note can be as simple as: “Recalled the lifetime rule, but needed a hint for the temporary-string case.” Mention help used and link an example when useful.
 

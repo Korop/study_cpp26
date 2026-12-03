@@ -1,6 +1,7 @@
 #include <concepts>
 #include <iostream>
 #include <string>
+#include <memory> 
 
 struct Player
 {

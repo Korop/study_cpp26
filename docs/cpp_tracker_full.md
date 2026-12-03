@@ -1,11 +1,11 @@
 # C++11–C++26 training and progress
 
-Created: **2026-09-22**. Initial evidence review: **2026-09-22**. Repetition counters are **tracked since 2026-09-22**.
+Created **2026-09-22**. Progress last reviewed **2026-12-01**. Repetition counters are **tracked since 2026-09-22**.
 
 A study path from C++11 to C++26, with C# comparisons and practice in numerical programming, embedded systems and algorithms.
 
 
-**Start here:** continue the core chat at **“20. Why `string_view` is useful”**, then finish sections 21–28 and attempt [E01](#e01). Keep one active language topic and one applied task. You do not need to complete this entire document before applying for jobs.
+**The current topic is C++20 coroutines.** Trace how a child `Task<T>` resumes its parent, then write the custom `Generator<T>` proposed at the end of the October 11 lesson. Compare what happens after an early loop exit when the generator is a temporary and when its owner stays in scope. [Nested task](../tasks/coroutine_nested_task.cpp) · [Generator exercise](#e17)
 
 ## Contents
 
@@ -27,20 +27,26 @@ A study path from C++11 to C++26, with C# comparisons and practice in numerical 
 <a id="core-chat-checkpoint"></a>
 ## Current position and evidence
 
-Reading source: the core C++ lessons. The section-20 checkpoint is recorded below.
+The September 22 tracker placed the core lessons at section 20 on `string_view`. The shared conversation now reaches the **October 11 C++20 coroutine lesson**. Its next exercise is a custom `Generator<T>` with `yield_value`, iterator-driven resumption and RAII destruction. The later topics named in the chat are modules and three-way comparison (`<=>`). [Shared study chat](https://chatgpt.com/share/6b0ec623-65b0-83eb-9ac9-007ba3302ec3)
 
-The conversation moves through a broad modern-C++ overview, a class/STL refresher, template notation and constant evaluation, initialization, forwarding/reference collapsing, proxy references, folds and `if constexpr`, then the practical C++17 block. That block covers CTAD, structured bindings, `optional`, `variant` and `string_view`.
-
-The recorded reading checkpoint takes precedence over the end of the lessons. Later type-traits, concepts and ranges lessons are available, but their presence alone is not proof of reading. The separate notes establish additional exposure, including traits, generators and C++26 reflection. Reading can therefore be ahead of the main lessons in some topics.
+| Lesson dates in 2026 | Topics reached |
+|---|---|
+| August 10–September 8 | Classes and containers, template notation and constant evaluation, initialization, forwarding and proxy references. The C++17 lessons covered folds, `if constexpr`, deduction guides, structured bindings, `optional`, `variant` and `string_view`. |
+| September 13–20 | Type traits and transformations, concepts and `requires`, then ranges and lazy views. |
+| September 28–29 | Follow-up questions on filtering before sorting, materializing a view and taking the top three. The lessons continued through `span`, then threads, mutexes and cooperative stopping. |
+| October 2–3 | How `lock_guard` releases a mutex during unwinding, how to load an atomic counter and what `memory_order_seq_cst` guarantees. |
+| October 11 | Coroutine frames and promises, `co_await`, `co_yield`, `co_return`, suspension and lifetime. |
 
 | Source of evidence | What it establishes | What it does not establish |
 |---|---|---|
-| Recorded core-lesson checkpoint | Earlier material was encountered; C16 is active | Independent recall or complete practice |
+| Shared core lessons and follow-up questions | Reading progressed through coroutines. The learner asked about sorting, lock ownership and atomic ordering. | Independent recall or a coding result |
 | Confirmed reading of the C++ notes | Read status for the covered material | Exact reading dates or repetition counts |
 | Existing task source | An example is available for review | Authorship, successful execution, correctness or unaided reproduction |
 | A new logged check | The recorded attempt and its result | Permanent mastery of every related feature |
 
-Initial state: **23 Read, 1 InProgress, 37 Pending, 0 Done**, across 61 topic groups. These are tracker states, not a percentage of the C++ language mastered. For grouped topics, Read means confirmed exposure to the material described by the evidence; the next action identifies remaining coverage. Split a group into smaller IDs if its subtopics develop at different speeds.
+On December 1, a host check built and ran the six new samples and the updated concepts factory with GCC 16.2.0 in C++26 mode. The two workers processed three events each, the nested task returned 42 and the study example recovered from a child exception with −1. The parser reported distinct errors for `"oops"` and `"0"`. The register example ran against ordinary host storage.
+
+The September 22 baseline had **23 Read, 1 InProgress, 37 Pending and 0 Done** across 61 groups. For a grouped topic, Read applies to the material named in the evidence column. The next action identifies the remaining work. Split a group into smaller IDs if its subtopics develop at different speeds. [Current totals](#progress)
 
 Existing examples are learning material, including deliberate pitfalls. In particular:
 
@@ -131,8 +137,8 @@ Usage labels link to [published findings](#usage-evidence). **Unknown** means **
 | <a id="c23"></a>C23 | Concepts, requires expressions/clauses and constrained overloads | 20 | Next | 4/5 | [Unknown](#u0) |
 | <a id="c24"></a>C24 | Ranges/views, lazy evaluation, projections and materialization | 20; ranges::to and more views 23 | Next | 4/5 | [Unknown](#u0) |
 | <a id="c25"></a>C25 | format/print, text conversion, filesystem and practical I/O | filesystem/charconv 17; format 20; print 23 | Next | 2/5 | [Unknown](#u0) |
-| <a id="c26"></a>C26 | Synchronous coroutines, co_yield and std::generator | Coroutines 20; generator 23 | Next | 4/5 | [Unknown](#u0) |
-| <a id="c27"></a>C27 | co_await, coroutine ownership, suspension and cancellation | 20; library protocols vary | Later | 5/5 | [Unknown](#u0) |
+| <a id="c26"></a>C26 | Synchronous coroutines, co_yield and std::generator | Coroutines 20; generator 23 | Now | 4/5 | [Unknown](#u0) |
+| <a id="c27"></a>C27 | co_await, coroutine ownership, suspension and cancellation | 20; library protocols vary | Now | 5/5 | [Unknown](#u0) |
 | <a id="c28"></a>C28 | Headers, ODR, linkage, ABI, modules and build boundaries | Classic foundations; modules 20 | Next | 3/5 | [Unknown](#u0) |
 | <a id="c29"></a>C29 | expected and explicit error propagation | 23 | Next | 3/5 | [Unknown](#u0) |
 | <a id="c30"></a>C30 | Modern API checklist: any, attributes, comparisons, chrono/bit, scope_exit, explicit object parameters and callable wrappers | Attributes 11/17; any 17; comparison/chrono/bit 20; scope_exit/explicit object/move_only_function 23; function_ref/copyable_function 26 | Next | 3/5 | [Unknown](#u0) |
@@ -195,7 +201,7 @@ Usage labels link to [published findings](#usage-evidence). **Unknown** means **
 
 ### Prerequisite routes
 
-- **Language route:** C16 → C03–C06 recall → C09/C11–C13 → C22/C23 → C24/C29. Reuse confirmed reading instead of restarting from page one.
+- The **language route** continues from ranges, borrowed views and threading into coroutine lifetimes (C27), a custom generator (C26), modules (C28) and comparisons (C30).
 - **Numerical route:** C17–C19/C21/C29/C31 → N01/N02 → sequential P01 → N03/N04/N05/N06 → measured parallel P01.
 - **Embedded route:** C02/C03/C20/C22/C31 → B01/B02 → bounded P02 → B03/B04.
 - **Advanced route:** finish the intended core-language reading pass, then check C03–C06/C09/C23 and N01 before A01–A06/P03. Basic RAII and allocation awareness belong in the core; detailed pool/cache/static-polymorphism experiments wait for this stage.
@@ -204,7 +210,7 @@ Usage labels link to [published findings](#usage-evidence). **Unknown** means **
 <a id="progress"></a>
 ## Current progress
 
-These rows are an evidence-based starting point. No existing example has been promoted to Done merely because its file exists.
+**35 of 61 topics started (57%)** as of 2026-12-01. The table has **27 Read, 8 InProgress, 26 Pending and 0 Done**. The October 7 practice entries are included. The December review adds the shared lesson checkpoint and the staged coroutine, parsing and `volatile` samples. [Short study log](cpp_training.md#study-log)
 
 | Topic | Status | Evidence already available | Next action |
 |---|---|---|---|
@@ -213,40 +219,40 @@ These rows are an evidence-based starting point. No existing example has been pr
 | [C03](#c03) | Read | [Ownership notes](cpp/raii_smart_pointers_interview.md); [raii_task](../tasks/raii_task.cpp), [misnamed hive task](../tasks/std_hive_task.cpp) | Explain the existing ownership cycle; design a weak link and predict destruction. |
 | [C04](#c04) | Read | [Copy/move notes](cpp/copy_move_traits_interview.md); [traits task](../tasks/traits_task.cpp) | Trace constructors; distinguish a move expression from actual resource transfer. |
 | [C05](#c05) | Read | [Core](#core-chat-checkpoint); [reference task](../tasks/reference_task.cpp), [casts](../tasks/cast_task.cpp) | Explain why a named rvalue reference is an lvalue; reproduce forwarding cases. |
-| [C06](#c06) | Read | [Deduction notes](cpp/auto_deduction.md), [reflection/deduction notes](cpp/reflection_auto_decltype_interview.md); [reference task](../tasks/reference_task.cpp) | Predict types without running code; check with static_assert. |
+| [C06](#c06) | Read | October 7 reread of [deduction](cpp/auto_deduction.md) and [`decltype((x))`](cpp/cpp26_decltype_value_categories_interview.md). Also available are the [reflection notes](cpp/reflection_auto_decltype_interview.md) and [reference task](../tasks/reference_task.cpp). | Predict the type and reference category before checking with `static_assert`. |
 | [C07](#c07) | Read | [Core](#core-chat-checkpoint); [function task](../tasks/function_task.cpp), [cppcore](../tasks/cppcore_task.cpp) | Check capture lifetimes and compare a concrete callable with type erasure. |
 | [C08](#c08) | Read | [Using notes](cpp/using_interview.md); [using task](../tasks/using_task.cpp) | Distinguish an alias, declaration, inherited overload and namespace directive. |
 | [C09](#c09) | Read | [Core](#core-chat-checkpoint); [template task](../tasks/template_task.cpp) | Write one generic function, one specialization and one fixed-size type. |
 | [C10](#c10) | Read | [constinit notes](cpp/cpp26_constinit_interview.md); [constexpr task](../tasks/constexpr_task.cpp), [initialization task](../tasks/initialization_task.cpp) | Separate compile-time evaluation, constness and initialization guarantees. |
 | [C11](#c11) | Read | [Core](#core-chat-checkpoint); [fold task](../tasks/fold_expression_task.cpp), [constexpr task](../tasks/constexpr_task.cpp) | Handle an empty pack and explain discarded branches. |
 | [C12](#c12) | Read | [Binding notes](cpp/cpp26_structured_bindings_and_matching.md); [binding task](../tasks/structured_bind_task.cpp), [initialization task](../tasks/initialization_task.cpp) | Predict which bindings copy and which alias their source. |
-| [C13](#c13) | Read | [Copy/move traits](cpp/copy_move_traits_interview.md), [deduction](cpp/auto_deduction.md); [traits task](../tasks/traits_task.cpp) | Explain decay versus remove_cvref and a trait that accepts copying from an rvalue. |
+| [C13](#c13) | InProgress | The October 7 practice used `is_constructible_v`, `enable_if_t` and a concept. [Traits task](../tasks/traits_task.cpp) · [Copy/move traits](cpp/copy_move_traits_interview.md) | Explain when substitution fails and how the equivalent concept constrains the overload. |
 | [C14](#c14) | Read | [Core](#core-chat-checkpoint): optional sections 9–11 | Recall optional basics; study the C++23 monadic operations, which remain unconfirmed. |
 | [C15](#c15) | Read | [Variant notes](cpp/std_variant_visit_interview.md); [variant task](../tasks/variant_task.cpp) | Handle every alternative, an error case and a consistent visitor result type. |
-| [C16](#c16) | InProgress | [Core checkpoint](#core-chat-checkpoint): section 20 | Continue sections 21–28; do E01 before introducing another new topic. |
+| [C16](#c16) | Read | The C++17 lesson covered slices and dangling views. The later `span` lesson revisited borrowed storage, and the staged parser takes a `string_view`. [Core lessons](#core-chat-checkpoint) · [Parser](../tasks/expected_task.cpp) | Identify which returned views still refer to live storage in [E01](#e01). |
 | [C17](#c17) | Read | [Deque notes](cpp/deque_interview.md), [deque Q&A](cpp/deque_interview_question.md); [initialization task](../tasks/initialization_task.cpp) | Choose vector/array/deque/list by lifetime, locality and mutation requirements. |
 | [C18](#c18) | Read | [Core](#core-chat-checkpoint): containers; [initialization task](../tasks/initialization_task.cpp) | Explain comparator/hash requirements, lookup cost and duplicate keys. |
-| [C19](#c19) | Pending | [Maximum-digital-sum study](../tasks/max_digital_sum_task/Maximum_Digital_Sum_Algorithm_Study.md) is available, not a confirmed reading record | Use sort/find/accumulate with iterator requirements; separate complexity from timing. |
+| [C19](#c19) | Read | The September 28 discussion compared the cost of sorting every player with sorting only the filtered players. [Core lessons](#core-chat-checkpoint) | Explain how the number of survivors affects the sort cost. Try a numeric reduction separately. |
 | [C20](#c20) | Read | [Cast notes](cpp/casts_interview.md); [cast task](../tasks/cast_task.cpp), [cppcore](../tasks/cppcore_task.cpp) | Explain why modifying a genuinely const object through const_cast is invalid. |
-| [C21](#c21) | Pending | Ownership notes provide overlap; full independent study unconfirmed | Give basic/strong/no-throw guarantees and define cleanup after partial construction. |
-| [C22](#c22) | Pending | [cppcore](../tasks/cppcore_task.cpp) contains a span example; full reading unconfirmed | Accept caller-owned storage and check lifetime, bounds and mutability. |
-| [C23](#c23) | Pending | Later core-chat lesson; [concept task](../tasks/concept_task.cpp) exists | Check standard concepts first; distinguish syntactic requirements from semantic promises. |
-| [C24](#c24) | Pending | Later core-chat lesson exists; no confirmed reading beyond checkpoint | Build a safe pipeline and explain ownership, repeated evaluation and invalidation. |
-| [C25](#c25) | Pending | [hello](../tasks/hello_task.cpp), [utils header](../tasks/utils.hpp), [utils implementation](../tasks/utils.cpp) provide examples | Distinguish formatting from parsing; validate file and conversion failures. |
-| [C26](#c26) | Read | [Yield notes](cpp/yield_interview.md); [generator task](../tasks/gcc/generator_task.cpp), [yield task](../tasks/gcc/yield_task.cpp) | Explain frame and yielded-value lifetimes; reconstruct one short pipeline. |
-| [C27](#c27) | Pending | Generator exposure does not establish asynchronous-coroutine understanding | Trace suspension and destruction before designing an asynchronous abstraction. |
-| [C28](#c28) | Pending | [Build configuration](../CMakeLists.txt); [task configuration](../tasks/CMakeLists.txt) | Diagnose a compile/link error; read modules without making them a project prerequisite. |
-| [C29](#c29) | Pending | Initial core-chat overview only; full reading/practice unconfirmed | Represent success and domain failure without losing the reason for failure. |
-| [C30](#c30) | Pending | Some overview exposure; read/check each named item separately | Make a short checklist; retain this group as InProgress until its selected items are covered. |
+| [C21](#c21) | Read | The October 2 lock-guard discussion covered stack unwinding. The coroutine example stores a child exception and rethrows it when the parent resumes. [Core lessons](#core-chat-checkpoint) · [Failure and recovery](../tasks/coroutines_study.cpp) | Explain the basic, strong and no-throw guarantees and the effect of an exception escaping a `noexcept` function. |
+| [C22](#c22) | Read | The September 28 `span` lesson covered contiguous storage, subspans, mutability and lifetime. [Core lessons](#core-chat-checkpoint) · [Buffer example](../tasks/cppcore_task.cpp) | Predict what happens to a subspan when its source vector reallocates. |
+| [C23](#c23) | InProgress | The October 7 examples use requirements and a constrained factory. The latest factory edit adds the `<memory>` include. [Concept examples](../tasks/concept_task.cpp) · [Factory](../tasks/concept_inheritance.cpp) | Write a requirement from memory and try a type that fails it. |
+| [C24](#c24) | InProgress | The top-three discussion covered materializing a filtered view before sorting. The October 7 practice covered laziness and source lifetime. [Core lessons](#core-chat-checkpoint) · [Range examples](../tasks/range_task.cpp) | Predict what sorting changes and when a returned view would dangle. |
+| [C25](#c25) | Read | The parsing notes explain the error code and end pointer returned by `from_chars`. The example checks that the whole input was consumed. [Parsing notes](cpp/cpp26_expected.md) · [Parser](../tasks/expected_task.cpp) | Predict the result for a valid prefix followed by text. Filesystem and formatting still need dedicated review. |
+| [C26](#c26) | Read | The October 11 lesson covered `co_yield`. Existing samples use the C++23 library generator. [Yield notes](cpp/yield_interview.md) · [Generator pipeline](../tasks/gcc/generator_task.cpp) · [Yielded references](../tasks/gcc/yield_task.cpp) | Write a custom `Generator<T>` and use [E17](#e17) to check an empty sequence and early destruction. |
+| [C27](#c27) | InProgress | Four samples cover [cooperative scheduling](../tasks/coroutine_await_task.cpp), [nested tasks](../tasks/coroutine_nested_task.cpp), an [interview trace](../tasks/coroutines_interview.cpp) and [exception propagation](../tasks/coroutines_study.cpp). [Study notes](cpp/coroutines_study.md) · [Interview Q&A](cpp/coroutines_interview.md) | Trace the child’s final suspension, the parent continuation and each frame’s owner. Cancellation is a separate open check. |
+| [C28](#c28) | Pending | Modules are queued after coroutines in the [core lessons](#core-chat-checkpoint). The repository has [build](../CMakeLists.txt) and [task](../tasks/CMakeLists.txt) configurations. | Try a small module interface and consumer. |
+| [C29](#c29) | InProgress | The C++23 example chains typed parse and division errors, transforms a value or error and uses `expected<void, E>` for validation. [Notes](cpp/cpp26_expected.md) · [Example](../tasks/expected_task.cpp) | Predict which branch runs for `"12x"` and `"0"`, then implement one error path from memory. |
+| [C30](#c30) | Pending | The chat queued three-way comparison after modules. Other APIs in this group have overview coverage. [Core lessons](#core-chat-checkpoint) | Start the comparison portion with a type that declares `operator<=>`. |
 | [C31](#c31) | Pending | [README](../README.md); [root build](../CMakeLists.txt), [GCC targets](../tasks/gcc/CMakeLists.txt) | Build one target, debug it and document compiler/library/flags. |
 | [N01](#n01) | Pending | [Digital-sum task](../tasks/max_digital_sum_task/task.md) supplies an overflow example | Choose payout/accumulator types and justify error tolerances. |
 | [N02](#n02) | Pending | C# reference cases to be selected | Replay fixed inputs; validate a small exactly enumerable model before random trials. |
-| [N03](#n03) | Pending | [Thread example](../tasks/complex_task/main.cpp), [alternative](../tasks/complex_task/alternative_imlementation2_task.cpp) exist | Establish joining, cancellation and a race-free producer/consumer example. |
-| [N04](#n04) | Pending | No verified exercise yet | Reason about publication and invariants; do not substitute volatile for synchronization. |
+| [N03](#n03) | InProgress | October 7 practice covered `jthread`, stop requests, condition-variable waiting and per-thread state. The chat also examined lock-guard destruction. [Stop-token notes](cpp/cpp26_stop_token_jthread_interview.md) · [Thread-local notes](cpp/thread_local_interview.md) · [Waiting example](../tasks/thread_stop_token_condition_task.cpp) | Explain how a waiting worker observes a stop request and who joins it. |
+| [N04](#n04) | InProgress | The chat questions on atomic loads and `seq_cst` led into the October 7 comparison with relaxed operations. [Atomics notes](cpp/cpp26_atomics_memory_order_seq_cst_mutex.md) · [Atomic example](../tasks/atomic_seq_task.cpp) | Explain which ordering a shared flag requires and what a `volatile` access guarantees. |
 | [N05](#n05) | Pending | No verified exercise yet | Partition independent batches; compare with a sequential oracle and state ordering assumptions. |
 | [N06](#n06) | Pending | Existing examples are not benchmark evidence | Measure optimized builds with correctness checks and recorded hardware/flags. |
 | [B01](#b01) | Pending | [YD-RP2040 board reference](https://crates.io/crates/vcc-gnd-yd-rp2040) | Identify exact board revision, SDK board configuration and a working build/flash path. |
-| [B02](#b02) | Pending | No board result recorded | Produce a timed output/state machine and explain the role of volatile at device registers. |
+| [B02](#b02) | InProgress | The host example models writable registers and a `const volatile` status register, and exercises cv-qualified member functions. [Volatile notes](cpp/cpp26_volatile.md) · [Register example](../tasks/volatile_task.cpp) | Explain why a `volatile Device` can call a `const volatile` member. GPIO, timers and the timed state machine still need a board run. |
 | [B03](#b03) | Pending | No board result recorded | Keep interrupt work bounded; verify buffer overflow handling and ownership. |
 | [B04](#b04) | Pending | No board result recorded | Measure a deadline and explain synchronization, priority inversion and cancellation/shutdown. |
 | [A01](#a01) | Pending | Scheduled after core-language reading | Compare static and virtual designs while preserving identical behaviour. |
@@ -283,7 +289,7 @@ These rows are an evidence-based starting point. No existing example has been pr
 - Log Pass, Partial or Retry for Q/C. Only Pass increases the numerator. Reading alone has result “—”.
 - Pass means the selected check succeeded independently; Partial means incomplete understanding or substantive hints/solution consultation; Retry means the check could not be completed correctly. Copying or rerunning an example does not establish a coding pass.
 - **First Done** stores `date; R=n; Q=p/a; C=p/a` when the completion check first passes. All snapshots begin blank.
-- “—” for dates means unrecorded/unscheduled. Start C16 at the next chosen study session; do not create an overdue queue for every Read topic.
+- “—” for dates means unrecorded or unscheduled. The next check is the C27 parent–child trace, followed by the C26 generator exercise.
 
 | Topic | R | Q passed/attempted | C passed/attempted | Last review / result | Next review | First Done snapshot |
 |---|---|---|---|---|---|---|
@@ -292,40 +298,40 @@ These rows are an evidence-based starting point. No existing example has been pr
 | [C03](#c03) | 0 | 0/0 | 0/0 | — | — | — |
 | [C04](#c04) | 0 | 0/0 | 0/0 | — | — | — |
 | [C05](#c05) | 0 | 0/0 | 0/0 | — | — | — |
-| [C06](#c06) | 0 | 0/0 | 0/0 | — | — | — |
+| [C06](#c06) | 1 | 0/0 | 0/0 | 2026-10-07 reread | — | — |
 | [C07](#c07) | 0 | 0/0 | 0/0 | — | — | — |
 | [C08](#c08) | 0 | 0/0 | 0/0 | — | — | — |
 | [C09](#c09) | 0 | 0/0 | 0/0 | — | — | — |
 | [C10](#c10) | 0 | 0/0 | 0/0 | — | — | — |
 | [C11](#c11) | 0 | 0/0 | 0/0 | — | — | — |
 | [C12](#c12) | 0 | 0/0 | 0/0 | — | — | — |
-| [C13](#c13) | 0 | 0/0 | 0/0 | — | — | — |
+| [C13](#c13) | 0 | 0/0 | 0/0 | 2026-10-07 ungraded practice | — | — |
 | [C14](#c14) | 0 | 0/0 | 0/0 | — | — | — |
 | [C15](#c15) | 0 | 0/0 | 0/0 | — | — | — |
-| [C16](#c16) | 0 | 0/0 | 0/0 | — | Next study session (baseline) | — |
+| [C16](#c16) | 0 | 0/0 | 0/0 | — | — | — |
 | [C17](#c17) | 0 | 0/0 | 0/0 | — | — | — |
 | [C18](#c18) | 0 | 0/0 | 0/0 | — | — | — |
-| [C19](#c19) | 0 | 0/0 | 0/0 | — | — | — |
+| [C19](#c19) | 0 | 0/0 | 0/0 | 2026-09-28 lesson | — | — |
 | [C20](#c20) | 0 | 0/0 | 0/0 | — | — | — |
-| [C21](#c21) | 0 | 0/0 | 0/0 | — | — | — |
-| [C22](#c22) | 0 | 0/0 | 0/0 | — | — | — |
-| [C23](#c23) | 0 | 0/0 | 0/0 | — | — | — |
-| [C24](#c24) | 0 | 0/0 | 0/0 | — | — | — |
+| [C21](#c21) | 0 | 0/0 | 0/0 | 2026-10-02 lesson | — | — |
+| [C22](#c22) | 0 | 0/0 | 0/0 | 2026-09-28 lesson | — | — |
+| [C23](#c23) | 0 | 0/0 | 0/0 | 2026-10-07 ungraded practice | — | — |
+| [C24](#c24) | 0 | 0/0 | 0/0 | 2026-10-07 ungraded practice | — | — |
 | [C25](#c25) | 0 | 0/0 | 0/0 | — | — | — |
-| [C26](#c26) | 0 | 0/0 | 0/0 | — | — | — |
-| [C27](#c27) | 0 | 0/0 | 0/0 | — | — | — |
+| [C26](#c26) | 0 | 0/0 | 0/0 | — | Generator exercise after C27 | — |
+| [C27](#c27) | 0 | 0/0 | 0/0 | 2026-12-01 samples recorded | Next study session | — |
 | [C28](#c28) | 0 | 0/0 | 0/0 | — | — | — |
-| [C29](#c29) | 0 | 0/0 | 0/0 | — | — | — |
+| [C29](#c29) | 0 | 0/0 | 0/0 | 2026-12-01 sample recorded | — | — |
 | [C30](#c30) | 0 | 0/0 | 0/0 | — | — | — |
 | [C31](#c31) | 0 | 0/0 | 0/0 | — | — | — |
 | [N01](#n01) | 0 | 0/0 | 0/0 | — | — | — |
 | [N02](#n02) | 0 | 0/0 | 0/0 | — | — | — |
-| [N03](#n03) | 0 | 0/0 | 0/0 | — | — | — |
-| [N04](#n04) | 0 | 0/0 | 0/0 | — | — | — |
+| [N03](#n03) | 0 | 0/0 | 0/0 | 2026-10-07 ungraded practice | — | — |
+| [N04](#n04) | 0 | 0/0 | 0/0 | 2026-10-07 ungraded practice | — | — |
 | [N05](#n05) | 0 | 0/0 | 0/0 | — | — | — |
 | [N06](#n06) | 0 | 0/0 | 0/0 | — | — | — |
 | [B01](#b01) | 0 | 0/0 | 0/0 | — | — | — |
-| [B02](#b02) | 0 | 0/0 | 0/0 | — | — | — |
+| [B02](#b02) | 0 | 0/0 | 0/0 | 2026-12-01 sample recorded | — | — |
 | [B03](#b03) | 0 | 0/0 | 0/0 | — | — | — |
 | [B04](#b04) | 0 | 0/0 | 0/0 | — | — | — |
 | [A01](#a01) | 0 | 0/0 | 0/0 | — | — | — |
@@ -385,17 +391,17 @@ This is a proposed sequence, not a completed-session log or a deadline. Choose a
 
 | Session | Focus | Concrete outcome |
 |---|---|---|
-| Week 1, day 1 | C16; finish core-chat sections 21–28 | Explain substrings, temporary/source lifetime and missing null termination; attempt [E01](#e01). Log a baseline, including mistakes. |
-| Week 1, day 2 | C03/C04; short C16 recall | Trace ownership/copy/move behaviour using [E02](#e02). Use existing notes only after making predictions. |
+| Week 1, day 1 | C27, nested tasks | Predict the order in which parent, child and background job run. Trace the return value and the exception path before checking the sample. |
+| Week 1, day 2 | C26, custom generator | Write a small generator with `yield_value` and an iterator. Check empty input and early exit in [E17](#e17). |
 | Week 1, day 3 | C05/C06/C20 | Attempt the small deduction/lifetime cases in [E03](#e03). Pick the two weakest rules for future recall. |
 | Week 1, day 4 | C09/C11/C13 | Reconstruct one template/fold and explain its traits. If this is easy, stop revising it and prepare C23 prerequisites. |
 | Week 1, day 5 | C22/C31 | Pass a caller-owned buffer safely, build one target and inspect one debugger session. Write down compiler/library/flags. |
 | Week 1, optional practical session | B01 orientation, up to 90–120 minutes | Identify the board and SDK build/flash procedure; attempt basic output if setup is ready. Otherwise stop at a reproducible setup note. |
 | Week 1, rest day | No required study | No catch-up obligation. |
-| Week 2, day 1 | Delayed C16/C03 check; C23 introduction | Check whether at least seven days have elapsed since the first successful check before considering Done. Read standard concepts and requires. |
-| Week 2, day 2 | C24 | Attempt [E04](#e04): a pipeline with clear ownership and one projection. |
+| Week 2, day 1 | Delayed C26/C27 check | Rebuild the generator or trace a different child task from memory. Record the result and elapsed time since the first successful check. |
+| Week 2, day 2 | C28/C30 | Continue the core lessons with a module interface and consumer, then try a type with a three-way comparison. |
 | Week 2, day 3 | C14/C15/C21/C29 | Compare optional, variant, expected and exceptions using [E05](#e05); focus on choices rather than all APIs. |
-| Week 2, day 4 | B01/B02/P02 | Continue the YD-RP2040 setup and a timer-driven output. Begin [E10](#e10) when the build/flash path is ready. |
+| Week 2, day 4 | B01/B02/P02 | Explain the host example’s register qualifiers. Once the YD-RP2040 build and flash path works, try a timer-driven output in [E10](#e10). |
 | Week 2, day 5 | I01 plus weekly review | Reconstruct one small digital-sum case from [E06](#e06), explain complexity, then choose next week's weakest useful topic. |
 | Week 2, optional practical session | Continue P02 | Extend the board demonstration or document the next setup step. |
 | Week 2, rest day | No required study | Resume with the next useful action. |
@@ -616,7 +622,7 @@ This is a menu, not a requirement to write 18 new programs. Choose an exercise w
 
 - **Purpose:** Use lazy synchronous production without confusing suspension with ownership or scheduling.
 - **Prerequisites/topics:** C03/C05/C24/C26.
-- **Task/output:** Reconstruct a short synchronous generator pipeline; identify what owns each yielded value and what remains valid at suspension points.
+- **Write a small `Generator<T>`** whose promise receives each yielded value and whose iterator resumes the coroutine. Use it in a short pipeline and identify who owns each value across suspension. Compare with the C++23 library example. [Generator pipeline](../tasks/gcc/generator_task.cpp)
 - **Checks:** Empty sequence, early exit, moved generator and referenced external storage. Distinguish single-pass consumption from a reusable collection. Do not infer asynchronous execution from co_yield.
 - **C# comparison:** Compare yield return/IEnumerable with the particular C++ generator's ownership and iteration rules.
 
@@ -699,12 +705,25 @@ Keep only 3–5 useful recall prompts per active topic. Do not create flashcards
 
 Keep this log append-only; use explicit correction rows when necessary.
 
-No tracked study sessions have been recorded yet. Historical chat interaction and repository creation are not retrospective successful reviews.
+The October 7 entries come from the original study log. December 1 is the date the staged work was reviewed. Its study dates and level of assistance are unrecorded. A dash in the activity column identifies ungraded sample work included in the short tracker's Practice count. [Short study log](cpp_training.md#study-log)
 
 Log one row per activity using the same session ID for a session that contains several activities. Use F for first reading, R for rereading, Q for recall and C for independent coding/debugging/design. F does not increment a repetition counter. A new topic may become Read after F; an already-read topic increments R when reread.
 
 | Date / session ID | Topic | Activity F/R/Q/C | Result Pass/Partial/Retry/— | Assistance used | Evidence / observation |
 |---|---|---|---|---|---|
+| 2026-09-28 / ranges | C19 | F | — | Chat explanation | Asked whether to filter players before sorting by score and taking three. |
+| 2026-09-28 / span | C22 | F | — | Chat lesson | Covered fixed and dynamic extent, subviews and the lifetime of the underlying storage. |
+| 2026-10-02 / lock guard | C21 | F | — | Chat explanation | Asked how scoped unlocking works when control leaves the scope. The explanation traced destruction during unwinding. |
+| 2026-10-07 / repo | C06 | R | — | Notes | Reread `auto` deduction and `decltype((x))`. |
+| 2026-10-07 / repo | C13 | — | — | Unrecorded | Trait selection with `enable_if_t` and a concept. |
+| 2026-10-07 / repo | C23 | — | — | Unrecorded | Requirements and a constrained factory. |
+| 2026-10-07 / repo | C24 | — | — | Unrecorded | Lazy views and the source lifetime. |
+| 2026-10-07 / repo | N03 | — | — | Unrecorded | Stop requests, condition-variable waiting and thread-local state. |
+| 2026-10-07 / repo | N04 | — | — | Unrecorded | Sequentially consistent and relaxed operations. |
+| 2026-10-11 / coroutines | C27 | F | — | Chat lesson | Reached the awaiter protocol, frame lifetime and final suspension. [Core lessons](#core-chat-checkpoint) |
+| 2026-12-01 / staged review | C27 | — | — | Unrecorded | One practice entry for four variations on cooperative scheduling and nested tasks, including recovery from a child exception. |
+| 2026-12-01 / staged review | C29 | — | — | Unrecorded | The `expected` example propagates parse and division errors. Its `from_chars` notes also cover part of C25. |
+| 2026-12-01 / staged review | B02 | — | — | Unrecorded | Modelled register reads and writes and called cv-qualified members on host objects. |
 
 Copy and fill this row; placeholders are not actual study data:
 
@@ -826,8 +845,8 @@ Consult [GCC language support](https://gcc.gnu.org/projects/cxx-status.html), [G
 
 ### Learning evidence and research
 
-- Core-lesson reading checkpoint: section 20, recorded in [Current position and evidence](#core-chat-checkpoint).
-- All 16 existing C++ notes are linked from the progress table. Overlapping notes and examples do not create extra repetitions.
+- The shared chat reaches the October 11 coroutine lesson. [Current position and evidence](#core-chat-checkpoint)
+- Topic rows link the [study notes](cpp/) and their corresponding examples. The [session log](#session-log) records one practice entry for related variants reviewed together.
 - U1–U4 and survey context are documented with populations and dates in [Published usage evidence](#usage-evidence). No fresh public-repository usage scan is part of this document.
 - [Dunlosky et al. (2013)](https://journals.sagepub.com/doi/10.1177/1529100612453266): basis for retrieval and distributed practice; the particular calendar here is a practical default.
 
